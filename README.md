@@ -10,7 +10,7 @@ A small, AI-assisted Python CLI for inspecting saved Linux systemd service snaps
 
 **Automated tests (10/10 passed).** Screenshot from the release GitHub Actions run on December 21, 2026.
 
-![Actual GitHub Actions test results](linux-ci-tests.jpg)
+![Actual GitHub Actions test results](https://github.com/imranktk844-sys/linux-service-health-triage-release/raw/50d690e5d3b8bfb813792f1b1ebfd6145023c538/linux-ci-tests.jpg)
 
 [View the original CI job and logs](https://github.com/imranktk844-sys/linux-service-health-triage-release/actions/runs/50811220274/job/156809571576).
 
