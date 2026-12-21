@@ -2,6 +2,18 @@
 
 A small, AI-assisted Python CLI for inspecting saved Linux systemd service snapshots without logging in to a server. It reads a plain-text status excerpt and, optionally, a journal excerpt for one named service. It prints JSON with a preliminary state, supporting evidence, and manual checks. It never executes commands, accesses the network, or restarts services.
 
+## Actual execution evidence
+
+**Failed-service diagnosis.** This is the real output from running the CLI locally with the included synthetic fixture. The reported state is unhealthy, and the exit code is 1. The image renders the captured command and output; no production host was used.
+
+![Actual Linux CLI output](linux-cli-output.png)
+
+**Automated tests (10/10 passed).** Screenshot from the release GitHub Actions run on December 21, 2026.
+
+![Actual GitHub Actions test results](linux-ci-tests.jpg)
+
+[View the original CI job and logs](https://github.com/imranktk844-sys/linux-service-health-triage-release/actions/runs/50811220274/job/156809571576).
+
 ## Try the three sample inputs
 
 Run from the repository root with Python 3.9 or later. The CLI has no runtime dependencies. Each example reads only the files in `fixtures/`, so you can try it without systemd or access to a server.
