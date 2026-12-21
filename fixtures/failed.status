@@ -1,0 +1,3 @@
+× demo-api.service - Demo API
+     Loaded: loaded (/etc/systemd/system/demo-api.service; enabled)
+     Active: failed (Result: exit-code) since Sat 2026-12-19 12:31:14 UTC
