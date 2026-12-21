@@ -43,3 +43,24 @@ python3 -m unittest discover -s tests -v
 ```
 
 GitHub Actions runs this same test suite. See the [project report](PROJECT_REPORT.md) for design choices and limitations.
+
+## Collect snapshots from an authorized Linux host
+
+These read-only commands capture one service without restarting it. Replace `nginx.service` with an existing service you are authorized to inspect. Run in a private directory; `umask 077` restricts access to newly created files.
+
+```sh
+umask 077
+unit=nginx.service
+LC_ALL=C SYSTEMD_COLORS=0 systemctl status --no-pager --full --lines=0 "$unit" > service.status
+LC_ALL=C SYSTEMD_COLORS=0 journalctl --unit="$unit" --output=short --lines=50 --no-pager > service.journal
+```
+
+A nonzero `systemctl status` exit code may indicate a stopped or failed service; keep the captured status if it is valid. If journal access is denied, omit the journal argument rather than bypassing access controls. Inspect and redact sensitive values before moving the files. Each input must be under 1 MiB.
+
+From the CLI repository, using local copies of those snapshots:
+
+```sh
+python3 triage.py --unit nginx.service --status service.status --journal service.journal
+```
+
+This collection example is based on the official [systemctl](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html) and [journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) manuals. It has not been tested on a live production host.
